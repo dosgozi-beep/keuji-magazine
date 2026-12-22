@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ケウジマガジン</title>
+<meta name="description" content="聖書のアンティークと近未来がまざる、教会発のポップなマガジン。">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=M+PLUS+1:wght@400;500;700;800;900&family=JetBrains+Mono:wght@500;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EEE6D3}
+a{color:#15141F;text-decoration:none}a:hover{color:#2A35FF}
+.splash{opacity:0;visibility:hidden;animation:ksp 2.8s ease forwards}
+@keyframes ksp{from{opacity:1;visibility:visible}72%{opacity:1;visibility:visible}to{opacity:0;visibility:hidden}}
+.splogo{animation:kpop 1.1s cubic-bezier(.2,1.6,.4,1)}
+@keyframes kpop{from{transform:scale(.6) rotate(-6deg)}}
+.hrow{animation:khr 60s linear infinite}.hrow2{animation:khr 70s linear infinite reverse}
+@keyframes khr{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.spin{animation:ksn 18s linear infinite}@keyframes ksn{to{transform:rotate(360deg)}}
+.track{transition:transform .6s cubic-bezier(.6,0,.2,1)}
+.lift{transition:transform .2s ease}.lift:hover{transform:translateY(-5px)}
+.burst{transition:transform .2s ease}.burst:hover{transform:rotate(-6deg) scale(1.06)}
+@media (prefers-reduced-motion: reduce){.splash,.splogo,.hrow,.hrow2,.spin{animation:none}.track,.lift,.burst{transition:none}.lift:hover,.burst:hover{transform:none}}
+</style>
+
+<style>html,body{margin:0}html{scroll-behavior:smooth}</style>
+</head>
+<body>
+<template id="tpl">
+<div style="position: relative; min-height: 100vh; background: #EEE6D3; color: #15141F; font-family: 'M PLUS 1', sans-serif; overflow: hidden">
+
+  <div class="splash" aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 900px; z-index: 50; background: #CCFF3C; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; pointer-events: none">
+    <span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 700; letter-spacing: 0.3em">BIBLE CULTURE FROM THE NEAR FUTURE</span>
+    <span class="splogo" style="display: block; font-weight: 900; font-size: clamp(72px, 12vw, 190px); line-height: 0.95; letter-spacing: -0.02em; transform: skewX(-8deg); text-shadow: 6px 6px 0 #2A35FF">ケウジ</span>
+    <span style="font-weight: 900; font-size: clamp(36px, 5vw, 80px); line-height: 1; transform: skewX(-8deg); background: #15141F; color: #CCFF3C; padding: 4px 22px">マガジン</span>
+  </div>
+
+  <header style="position: sticky; top: 0; z-index: 20; background: #EEE6D3; border-bottom: 1.5px solid #15141F">
+    <div style="max-width: 1400px; margin: 0 auto; padding: 12px 28px; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px">
+      <a href="#top" style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+        <span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 20px; letter-spacing: 0.02em">KEUJI MAGAZINE</span>
+        <span style="font-size: 11px; font-weight: 700">聖書から、近未来のカルチャーを発信！</span>
+      </a>
+      <a href="#top" aria-label="ケウジマガジン トップへ" style="display: flex; align-items: baseline; gap: 6px; transform: skewX(-8deg)">
+        <span style="font-weight: 900; font-size: 32px; line-height: 1; letter-spacing: -0.02em; text-shadow: 3px 3px 0 #CCFF3C">ケウジ</span>
+        <span style="font-weight: 900; font-size: 15px; background: #15141F; color: #CCFF3C; padding: 2px 8px">マガジン</span>
+      </a>
+      <div style="display: flex; justify-content: flex-end; align-items: center; gap: 10px">
+        <span style="width: 44px; height: 44px; border-radius: 50%; background: #CCFF3C; display: flex; align-items: center; justify-content: center; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 18px">JA</span>
+        <a href="#top" style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 18px; padding: 0 6px">EN</a>
+        <button type="button" aria-label="メニューと検索" style="width: 44px; height: 44px; border: none; background: transparent; color: #15141F; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 7h22M3 14h12M3 21h9"/><circle cx="22" cy="21" r="5"/><path d="M26 25l4 4"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <section id="top" aria-label="今月の特集" style="position: relative; padding: 28px 0 24px">
+    <div style="max-width: 1400px; margin: 0 auto; padding: 0 28px; box-sizing: border-box; position: relative">
+      <div style="overflow: hidden; border-radius: 16px; border: 2px solid #15141F">
+        <div class="track" style="display: flex; transform: {{trackX}}">
+          <sc-for list="{{slides}}" as="s" hint-placeholder-count="3">
+            <a href="#features" style="flex: 0 0 100%; position: relative; display: block; aspect-ratio: 16 / 8; min-height: 420px; color: #FFFFFF">
+              <img src="{{s.img}}" alt="{{s.alt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: {{s.pos}}">
+              <span style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(21,20,31,.78) 0%, rgba(21,20,31,.35) 55%, rgba(21,20,31,0) 100%)"></span>
+              <span style="position: absolute; left: clamp(24px, 4vw, 56px); right: 24px; top: clamp(24px, 4vw, 48px); bottom: clamp(24px, 4vw, 44px); display: flex; flex-direction: column; justify-content: space-between; gap: 16px">
+                <span style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #15141F; background: #CCFF3C; padding: 5px 10px; border-radius: 4px">{{s.tag}}</span>
+                <span style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+                  <span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: clamp(48px, 6.6vw, 104px); line-height: 0.9; text-transform: uppercase; white-space: pre-line">{{s.en}}</span>
+                  <span style="font-size: clamp(16px, 1.6vw, 22px); font-weight: 800; line-height: 1.6">{{s.jp}}</span>
+                </span>
+              </span>
+            </a>
+          </sc-for>
+        </div>
+      </div>
+      <button type="button" aria-label="前の特集" onClick="{{prev}}" style="position: absolute; left: 8px; top: 50%; transform: translateY(-50%); width: 56px; height: 56px; border-radius: 50%; border: 2px solid #15141F; background: #FFFFFF; color: #15141F; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <button type="button" aria-label="次の特集" onClick="{{next}}" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 56px; height: 56px; border-radius: 50%; border: 2px solid #15141F; background: #FFFFFF; color: #15141F; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <div style="position: absolute; right: 64px; bottom: -48px; z-index: 3"><svg class="spin" width="150" height="150" viewBox="0 0 150 150" role="img" aria-label="BIBLE × NEAR FUTURE × POP"><defs><path id="kc" d="M75 75 m-58 0 a58 58 0 1 1 116 0 a58 58 0 1 1 -116 0"/></defs><circle cx="75" cy="75" r="74" fill="#CCFF3C" stroke="#15141F" stroke-width="2"/><text font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="#15141F" letter-spacing="2.2"><textPath href="#kc">★ BIBLE × NEAR FUTURE × POP ★ KEUJI MAGAZINE </textPath></text><text x="75" y="84" text-anchor="middle" font-family="Big Shoulders Display, sans-serif" font-weight="900" font-size="30" fill="#15141F">2046</text></svg></div>
+    </div>
+    <div role="group" aria-label="特集を選ぶ" style="display: flex; justify-content: center; gap: 4px; padding-top: 14px">
+      <sc-for list="{{slides}}" as="s" hint-placeholder-count="3">
+        <button type="button" aria-label="{{s.label}}" aria-pressed="{{s.on}}" onClick="{{s.go}}" style="width: 44px; height: 44px; border: none; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><span style="width: {{s.dotW}}; height: 10px; border-radius: 999px; background: #15141F; display: block"></span></button>
+      </sc-for>
+    </div>
+  </section>
+
+  <main style="max-width: 1400px; margin: 0 auto; padding: 0 28px; box-sizing: border-box">
+
+    <section id="features" aria-labelledby="h-ft" style="padding: 72px 0 40px; display: flex; flex-direction: column; gap: 36px">
+      <div style="border-bottom: 1.5px solid #15141F; padding-bottom: 18px"><h2 id="h-ft" style="margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px"><span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: clamp(56px, 7.4vw, 112px); line-height: 0.88; letter-spacing: -0.01em; text-transform: uppercase">FEATURES</span><span style="font-size: 16px; font-weight: 800">特集</span></h2></div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 44px 28px">
+        <a href="#features" class="lift" style="display: flex; flex-direction: column; gap: 12px">
+          <img src="images/7a70c24e3322e0deb87bf2b660051ace.jpg" alt="" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; border: 2px solid #15141F; border-radius: 14px">
+          <span style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; font-weight: 700"><span style="display: inline-flex; align-items: center; gap: 4px; border: 1.5px solid #15141F; border-radius: 999px; padding: 3px 10px; background: #F7F2E6"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>歌舞伎町</span><span style="border: 1.5px solid #15141F; border-radius: 999px; padding: 3px 10px; background: #CCFF3C">アート</span></span>
+          <span style="font-size: 18px; font-weight: 800; line-height: 1.6">深夜2時、何も売らない“荒野のコンビニ”。40日間だけ開いた店の記録</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #57516A">2026.12.21</span>
+        </a>
+        <a href="#features" class="lift" style="display: flex; flex-direction: column; gap: 12px">
+          <img src="images/012774a3527a290e14a9bf4d7677adfb.jpg" alt="" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; border: 2px solid #15141F; border-radius: 14px">
+          <span style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; font-weight: 700"><span style="display: inline-flex; align-items: center; gap: 4px; border: 1.5px solid #15141F; border-radius: 999px; padding: 3px 10px; background: #F7F2E6"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>上野</span><span style="border: 1.5px solid #15141F; border-radius: 999px; padding: 3px 10px; background: #CCFF3C">パフォーマンス</span></span>
+          <span style="font-size: 18px; font-weight: 800; line-height: 1.6">美術館の巨大な幕が、上から下へ真っ二つに裂けた15秒間</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #57516A">2026.12.17 <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; background: #2A35FF; color: #F7F2E6; padding: 2px 6px; border-radius: 3px">REPORT</span></span>
+        </a>
+        <a href="#features" class="lift" style="display: flex; flex-direction: column; gap: 12px">
+          <img src="images/1496fbcfdd9e85dac4885f6dc2500786.jpg" alt="" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; border: 2px solid #15141F; border-radius: 14px">
+          <span style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; font-weight: 700"><span style="display: inline-flex; align-items: center; gap: 4px; border: 1.5px solid #15141F; border-radius: 999px; padding: 3px 10px; background: #F7F2E6"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>蔵前</span><span style="border: 1.5px solid #15141F; border-radius: 999px; padding: 3px 10px; background: #CCFF3C">クラフト</span></span>
+          <span style="font-size: 18px; font-weight: 800; line-height: 1.6">ダビデの竪琴を3Dプリントしてみた。光る弦で詩篇23篇を弾くまで</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #57516A">2026.12.14</span>
+        </a>
+        <a href="#features" class="lift" style="display: flex; flex-direction: column; gap: 12px">
+          <img src="images/3e6b311500c6c3f640049a818318cc1e.jpg" alt="" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; border: 2px solid #15141F; border-radius: 14px">
+          <span style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; font-weight: 700"><span style="display: inline-flex; align-items: center; gap: 4px; border: 1.5px solid #15141F; border-radius: 999px; padding: 3px 10px; background: #F7F2E6"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>三軒茶屋</span><span style="border: 1.5px solid #15141F; border-radius: 999px; padding: 3px 10px; background: #CCFF3C">カフェ</span></span>
+          <span style="font-size: 18px; font-weight: 800; line-height: 1.6">席は木の上だけ。ザアカイの木カフェで、背の低い人ほど優遇される理由</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #57516A">2026.12.11</span>
+        </a>
+        <a href="#features" class="lift" style="display: flex; flex-direction: column; gap: 12px">
+          <img src="images/b908e19459c4b86eec5ed8f65ffb4c60.jpg" alt="" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; border: 2px solid #15141F; border-radius: 14px">
+          <span style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; font-weight: 700"><span style="display: inline-flex; align-items: center; gap: 4px; border: 1.5px solid #15141F; border-radius: 999px; padding: 3px 10px; background: #F7F2E6"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>横浜</span><span style="border: 1.5px solid #15141F; border-radius: 999px; padding: 3px 10px; background: #CCFF3C">テクノロジー</span></span>
+          <span style="font-size: 18px; font-weight: 800; line-height: 1.6">全員が自分の言葉で聞こえるライブ。“ペンテコステ翻訳イヤホン”体験記</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #57516A">2026.12.08 <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; background: #2A35FF; color: #F7F2E6; padding: 2px 6px; border-radius: 3px">PR</span></span>
+        </a>
+        <a href="#features" class="lift" style="display: flex; flex-direction: column; gap: 12px">
+          <img src="images/55df22bc9eb2f97726ee894003d1b2ed.jpg" alt="" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; border: 2px solid #15141F; border-radius: 14px">
+          <span style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; font-weight: 700"><span style="display: inline-flex; align-items: center; gap: 4px; border: 1.5px solid #15141F; border-radius: 999px; padding: 3px 10px; background: #F7F2E6"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>月島</span><span style="border: 1.5px solid #15141F; border-radius: 999px; padding: 3px 10px; background: #CCFF3C">フード</span></span>
+          <span style="font-size: 18px; font-weight: 800; line-height: 1.6">カラス型ドローンが、朝と夕にパンを届けにくる。エリヤ便の1週間</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #57516A">2026.12.04</span>
+        </a>
+      </div>
+      <div style="display: flex; justify-content: center; padding-top: 8px"><a href="#features" class="burst" aria-label="MOREを見る" style="position: relative; display: inline-flex; align-items: center; justify-content: center; width: 168px; height: 96px; color: #15141F"><svg aria-hidden="true" width="168" height="96" viewBox="0 0 168 96" style="position: absolute; inset: 0"><path d="M10 64 L30 50 L8 30 L40 32 L44 8 L66 26 L84 4 L96 26 L124 8 L122 32 L158 26 L138 48 L162 66 L128 66 L136 90 L104 72 L80 92 L70 70 L36 86 L44 66 Z" fill="#CCFF3C" stroke="#15141F" stroke-width="3" stroke-linejoin="round"/></svg><span style="position: relative; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 26px; letter-spacing: 0.04em">MORE</span></a></div>
+    </section>
+
+    <section id="works" aria-labelledby="h-wk" style="padding: 64px 0 40px; display: flex; flex-direction: column; gap: 40px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 1.5px solid #15141F; padding-bottom: 18px">
+        <h2 id="h-wk" style="margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px"><span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: clamp(56px, 7.4vw, 112px); line-height: 0.88; letter-spacing: -0.01em; text-transform: uppercase">WORKS</span><span style="font-size: 16px; font-weight: 800">ケウジの作品</span></h2>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700">12 PROJECTS ／ 12 CATEGORIES</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 56px 24px">
+        <a href="#works" class="lift" style="display: flex; flex-direction: column">
+          <img src="images/58bc9e20461f7569fbb163c27971e61c.jpg" alt="BABEL.exeのイメージ" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border: 2px solid #15141F; border-radius: 999px 999px 10px 10px">
+          <span style="position: relative; margin: -58px 10px 0; display: flex; flex-direction: column">
+            <span style="display: flex; gap: 0"><span style="display: inline-flex; align-items: center; gap: 4px; background: #15141F; color: #CCFF3C; border: 1.5px solid #15141F; border-bottom: none; border-radius: 6px 0 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>渋谷</span><span style="background: #F7F2E6; border: 1.5px solid #15141F; border-bottom: none; border-left: none; border-radius: 0 6px 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700">アート</span></span>
+            <span style="background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 0 10px 10px 10px; padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px">
+              <span style="font-size: 13px; font-weight: 700; line-height: 1.6">解体前のビル1棟まるごと、70の言語が崩れ落ちるプロジェクション</span>
+              <span style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 24px; line-height: 1; text-transform: uppercase">BABEL.exe</span><span style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; white-space: nowrap">Gen 11:1–9</span></span>
+            </span>
+          </span>
+        </a>
+        <a href="#works" class="lift" style="display: flex; flex-direction: column">
+          <img src="images/a8cc5d43021b7258d60d8d9a8d262632.jpg" alt="MANNA DELIのイメージ" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border: 2px solid #15141F; border-radius: 50% 50% 10px 10px / 38% 38% 10px 10px">
+          <span style="position: relative; margin: -58px 10px 0; display: flex; flex-direction: column">
+            <span style="display: flex; gap: 0"><span style="display: inline-flex; align-items: center; gap: 4px; background: #15141F; color: #CCFF3C; border: 1.5px solid #15141F; border-bottom: none; border-radius: 6px 0 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>中目黒</span><span style="background: #F7F2E6; border: 1.5px solid #15141F; border-bottom: none; border-left: none; border-radius: 0 6px 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700">フード</span></span>
+            <span style="background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 0 10px 10px 10px; padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px">
+              <span style="font-size: 13px; font-weight: 700; line-height: 1.6">朝6時に“降ってくる”パンだけを売る、明日には消えるベーカリー</span>
+              <span style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 24px; line-height: 1; text-transform: uppercase">MANNA DELI</span><span style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; white-space: nowrap">Ex 16:4</span></span>
+            </span>
+          </span>
+        </a>
+        <a href="#works" class="lift" style="display: flex; flex-direction: column">
+          <img src="images/d0910fa2430d32b5a98dcf93530e08a1.jpg" alt="JERICHO PROTOCOLのイメージ" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border: 2px solid #15141F; border-radius: 10px">
+          <span style="position: relative; margin: -58px 10px 0; display: flex; flex-direction: column">
+            <span style="display: flex; gap: 0"><span style="display: inline-flex; align-items: center; gap: 4px; background: #15141F; color: #CCFF3C; border: 1.5px solid #15141F; border-bottom: none; border-radius: 6px 0 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>代々木公園</span><span style="background: #F7F2E6; border: 1.5px solid #15141F; border-bottom: none; border-left: none; border-radius: 0 6px 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700">謎解き</span></span>
+            <span style="background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 0 10px 10px 10px; padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px">
+              <span style="font-size: 13px; font-weight: 700; line-height: 1.6">7日で7周。全員で叫ぶとARの城壁が崩れ落ちる周遊型謎解き</span>
+              <span style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 24px; line-height: 1; text-transform: uppercase">JERICHO PROTOCOL</span><span style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; white-space: nowrap">Josh 6:20</span></span>
+            </span>
+          </span>
+        </a>
+        <a href="#works" class="lift" style="display: flex; flex-direction: column">
+          <img src="images/06d63acb418a27579360336955e6a13b.jpg" alt="RED SEA CROSSINGのイメージ" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border: 2px solid #15141F; border-radius: 50% 50% 10px 10px / 38% 38% 10px 10px">
+          <span style="position: relative; margin: -58px 10px 0; display: flex; flex-direction: column">
+            <span style="display: flex; gap: 0"><span style="display: inline-flex; align-items: center; gap: 4px; background: #15141F; color: #CCFF3C; border: 1.5px solid #15141F; border-bottom: none; border-radius: 6px 0 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>渋谷</span><span style="background: #F7F2E6; border: 1.5px solid #15141F; border-bottom: none; border-left: none; border-radius: 0 6px 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700">XR</span></span>
+            <span style="background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 0 10px 10px 10px; padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px">
+              <span style="font-size: 13px; font-weight: 700; line-height: 1.6">信号が青になった瞬間、交差点の海が真っ二つに割れるARフィルター</span>
+              <span style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 24px; line-height: 1; text-transform: uppercase">RED SEA CROSSING</span><span style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; white-space: nowrap">Ex 14:21</span></span>
+            </span>
+          </span>
+        </a>
+        <a href="#works" class="lift" style="display: flex; flex-direction: column">
+          <img src="images/b9fc0d190693ad599b41ffd1674493ac.jpg" alt="12 TRIBESのイメージ" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border: 2px solid #15141F; border-radius: 999px 999px 10px 10px">
+          <span style="position: relative; margin: -58px 10px 0; display: flex; flex-direction: column">
+            <span style="display: flex; gap: 0"><span style="display: inline-flex; align-items: center; gap: 4px; background: #15141F; color: #CCFF3C; border: 1.5px solid #15141F; border-bottom: none; border-radius: 6px 0 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>表参道</span><span style="background: #F7F2E6; border: 1.5px solid #15141F; border-bottom: none; border-left: none; border-radius: 0 6px 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700">ファッション</span></span>
+            <span style="background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 0 10px 10px 10px; padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px">
+              <span style="font-size: 13px; font-weight: 700; line-height: 1.6">大祭司の胸当ての12の宝石を、反射素材のテックウェアに</span>
+              <span style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 24px; line-height: 1; text-transform: uppercase">12 TRIBES</span><span style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; white-space: nowrap">Ex 28:17</span></span>
+            </span>
+          </span>
+        </a>
+        <a href="#works" class="lift" style="display: flex; flex-direction: column">
+          <img src="images/da694737f9d626b9d51a1c979eddeb7a.jpg" alt="PSALM 150 RAVEのイメージ" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border: 2px solid #15141F; border-radius: 10px">
+          <span style="position: relative; margin: -58px 10px 0; display: flex; flex-direction: column">
+            <span style="display: flex; gap: 0"><span style="display: inline-flex; align-items: center; gap: 4px; background: #15141F; color: #CCFF3C; border: 1.5px solid #15141F; border-bottom: none; border-radius: 6px 0 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>新宿</span><span style="background: #F7F2E6; border: 1.5px solid #15141F; border-bottom: none; border-left: none; border-radius: 0 6px 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700">音楽</span></span>
+            <span style="background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 0 10px 10px 10px; padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px">
+              <span style="font-size: 13px; font-weight: 700; line-height: 1.6">詩篇150篇の楽器を全部、夜明けの屋上で鳴らすアンビエント・レイブ</span>
+              <span style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 24px; line-height: 1; text-transform: uppercase">PSALM 150 RAVE</span><span style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; white-space: nowrap">Ps 150</span></span>
+            </span>
+          </span>
+        </a>
+        <a href="#works" class="lift" style="display: flex; flex-direction: column">
+          <img src="images/b6f40b6e3a776e10c0cf770812acb68e.jpg" alt="ARK OSのイメージ" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border: 2px solid #15141F; border-radius: 999px 999px 10px 10px">
+          <span style="position: relative; margin: -58px 10px 0; display: flex; flex-direction: column">
+            <span style="display: flex; gap: 0"><span style="display: inline-flex; align-items: center; gap: 4px; background: #15141F; color: #CCFF3C; border: 1.5px solid #15141F; border-bottom: none; border-radius: 6px 0 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>オンライン</span><span style="background: #F7F2E6; border: 1.5px solid #15141F; border-bottom: none; border-left: none; border-radius: 0 6px 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700">ゲーム</span></span>
+            <span style="background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 0 10px 10px 10px; padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px">
+              <span style="font-size: 13px; font-weight: 700; line-height: 1.6">現実時間で40日40夜。雨が止むまでログアウトできない方舟育成</span>
+              <span style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 24px; line-height: 1; text-transform: uppercase">ARK OS</span><span style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; white-space: nowrap">Gen 7:12</span></span>
+            </span>
+          </span>
+        </a>
+        <a href="#works" class="lift" style="display: flex; flex-direction: column">
+          <img src="images/b1f8d4e74dfbd0d60f57a8d1f7749caf.jpg" alt="JONAH 360のイメージ" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border: 2px solid #15141F; border-radius: 50% 50% 10px 10px / 38% 38% 10px 10px">
+          <span style="position: relative; margin: -58px 10px 0; display: flex; flex-direction: column">
+            <span style="display: flex; gap: 0"><span style="display: inline-flex; align-items: center; gap: 4px; background: #15141F; color: #CCFF3C; border: 1.5px solid #15141F; border-bottom: none; border-radius: 6px 0 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>お台場</span><span style="background: #F7F2E6; border: 1.5px solid #15141F; border-bottom: none; border-left: none; border-radius: 0 6px 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700">映像</span></span>
+            <span style="background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 0 10px 10px 10px; padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px">
+              <span style="font-size: 13px; font-weight: 700; line-height: 1.6">巨大な魚のお腹の中で過ごす、上映72時間の全周シアター</span>
+              <span style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 24px; line-height: 1; text-transform: uppercase">JONAH 360</span><span style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; white-space: nowrap">Jonah 1:17</span></span>
+            </span>
+          </span>
+        </a>
+        <a href="#works" class="lift" style="display: flex; flex-direction: column">
+          <img src="images/c2d2a4c1f5238b5d2c539a70ef7af6ed.jpg" alt="EXODUS 40のイメージ" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border: 2px solid #15141F; border-radius: 10px">
+          <span style="position: relative; margin: -58px 10px 0; display: flex; flex-direction: column">
+            <span style="display: flex; gap: 0"><span style="display: inline-flex; align-items: center; gap: 4px; background: #15141F; color: #CCFF3C; border: 1.5px solid #15141F; border-bottom: none; border-radius: 6px 0 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>吉祥寺</span><span style="background: #F7F2E6; border: 1.5px solid #15141F; border-bottom: none; border-left: none; border-radius: 0 6px 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700">ボードゲーム</span></span>
+            <span style="background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 0 10px 10px 10px; padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px">
+              <span style="font-size: 13px; font-weight: 700; line-height: 1.6">本物の砂の盤面。遊ぶたびに道が消える、荒野40年のボードゲーム</span>
+              <span style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 24px; line-height: 1; text-transform: uppercase">EXODUS 40</span><span style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; white-space: nowrap">Num 14:33</span></span>
+            </span>
+          </span>
+        </a>
+        <a href="#works" class="lift" style="display: flex; flex-direction: column">
+          <img src="images/794003ec9c2006bf73d0b2ad69b43e86.jpg" alt="HOTEL ARKのイメージ" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border: 2px solid #15141F; border-radius: 50% 50% 10px 10px / 38% 38% 10px 10px">
+          <span style="position: relative; margin: -58px 10px 0; display: flex; flex-direction: column">
+            <span style="display: flex; gap: 0"><span style="display: inline-flex; align-items: center; gap: 4px; background: #15141F; color: #CCFF3C; border: 1.5px solid #15141F; border-bottom: none; border-radius: 6px 0 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>東京湾</span><span style="background: #F7F2E6; border: 1.5px solid #15141F; border-bottom: none; border-left: none; border-radius: 0 6px 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700">建築</span></span>
+            <span style="background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 0 10px 10px 10px; padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px">
+              <span style="font-size: 13px; font-weight: 700; line-height: 1.6">聖書の寸法そのまま、長さ135mの木造ホテルを海に浮かべる構想</span>
+              <span style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 24px; line-height: 1; text-transform: uppercase">HOTEL ARK</span><span style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; white-space: nowrap">Gen 6:15</span></span>
+            </span>
+          </span>
+        </a>
+        <a href="#works" class="lift" style="display: flex; flex-direction: column">
+          <img src="images/c401e77d69e65134bc7e12a655e466e4.jpg" alt="12m SCROLL ZINEのイメージ" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border: 2px solid #15141F; border-radius: 999px 999px 10px 10px">
+          <span style="position: relative; margin: -58px 10px 0; display: flex; flex-direction: column">
+            <span style="display: flex; gap: 0"><span style="display: inline-flex; align-items: center; gap: 4px; background: #15141F; color: #CCFF3C; border: 1.5px solid #15141F; border-bottom: none; border-radius: 6px 0 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>清澄白河</span><span style="background: #F7F2E6; border: 1.5px solid #15141F; border-bottom: none; border-left: none; border-radius: 0 6px 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700">ZINE</span></span>
+            <span style="background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 0 10px 10px 10px; padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px">
+              <span style="font-size: 13px; font-weight: 700; line-height: 1.6">広げると12m。1行ずつローファイが流れる、蛇腹の巻物ZINE</span>
+              <span style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 24px; line-height: 1; text-transform: uppercase">12m SCROLL ZINE</span><span style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; white-space: nowrap">Ps 23</span></span>
+            </span>
+          </span>
+        </a>
+        <a href="#works" class="lift" style="display: flex; flex-direction: column">
+          <img src="images/9999d7d99754bd67436056ff9d4dfcb2.jpg" alt="GOOD SAMARITANのイメージ" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border: 2px solid #15141F; border-radius: 10px">
+          <span style="position: relative; margin: -58px 10px 0; display: flex; flex-direction: column">
+            <span style="display: flex; gap: 0"><span style="display: inline-flex; align-items: center; gap: 4px; background: #15141F; color: #CCFF3C; border: 1.5px solid #15141F; border-bottom: none; border-radius: 6px 0 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>高円寺</span><span style="background: #F7F2E6; border: 1.5px solid #15141F; border-bottom: none; border-left: none; border-radius: 0 6px 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700">ボランティア</span></span>
+            <span style="background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 0 10px 10px 10px; padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px">
+              <span style="font-size: 13px; font-weight: 700; line-height: 1.6">毎朝7時、街で倒れているものを起こしにいく。自転車も、看板も</span>
+              <span style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 24px; line-height: 1; text-transform: uppercase">GOOD SAMARITAN</span><span style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; white-space: nowrap">Luke 10:33</span></span>
+            </span>
+          </span>
+        </a>
+      </div>
+      <div style="display: flex; justify-content: center"><a href="#works" class="burst" aria-label="MOREを見る" style="position: relative; display: inline-flex; align-items: center; justify-content: center; width: 168px; height: 96px; color: #15141F"><svg aria-hidden="true" width="168" height="96" viewBox="0 0 168 96" style="position: absolute; inset: 0"><path d="M10 64 L30 50 L8 30 L40 32 L44 8 L66 26 L84 4 L96 26 L124 8 L122 32 L158 26 L138 48 L162 66 L128 66 L136 90 L104 72 L80 92 L70 70 L36 86 L44 66 Z" fill="#CCFF3C" stroke="#15141F" stroke-width="3" stroke-linejoin="round"/></svg><span style="position: relative; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 26px; letter-spacing: 0.04em">MORE</span></a></div>
+    </section>
+
+    <section aria-labelledby="h-sp" style="padding: 72px 0 40px; display: flex; flex-direction: column; gap: 32px">
+      <div style="border-bottom: 1.5px solid #15141F; padding-bottom: 18px"><h2 id="h-sp" style="margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px"><span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: clamp(56px, 7.4vw, 112px); line-height: 0.88; letter-spacing: -0.01em; text-transform: uppercase">SPECIAL FEATURE</span><span style="font-size: 16px; font-weight: 800">おすすめ記事</span></h2></div>
+      <a href="#articles" class="lift" style="display: flex; flex-wrap: wrap; background: #15141F; color: #CCFF3C; border-radius: 18px; overflow: hidden; border: 2px solid #15141F">
+        <img src="images/a3bdc77eeb9aa37568cb6a3e28c0ff2e.jpg" alt="古い巻物、VRゴーグル、方舟の模型が並ぶクリエイターのアトリエ" style="flex: 1 1 520px; min-width: 0; aspect-ratio: 16 / 9; object-fit: cover; display: block">
+        <span style="flex: 1 1 360px; min-width: 0; padding: clamp(24px, 3vw, 44px); box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 24px">
+          <span style="display: flex; flex-direction: column; gap: 16px">
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #EEE6D3">[INTERVIEW] [ケウジ]</span>
+            <span style="font-size: clamp(24px, 2.4vw, 34px); font-weight: 900; line-height: 1.45">なぜ僕らは、3000年前の本で“いちばん新しい遊び”をつくるのか。</span>
+            <span style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 20px; color: #EEE6D3">“Behold, I make all things new.” — Rev 21:5</span>
+          </span>
+          <span style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #EEE6D3"><span>ケウジ創設メンバー座談会 ／ 2026.12.12</span><span style="display: inline-flex; width: 48px; height: 48px; border-radius: 50%; background: #CCFF3C; color: #15141F; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+        </span>
+      </a>
+    </section>
+
+    <section id="articles" aria-labelledby="h-ar" style="padding: 48px 0 40px; display: flex; flex-direction: column; gap: 8px">
+      <div style="border-bottom: 1.5px solid #15141F; padding-bottom: 18px; margin-bottom: 8px"><h2 id="h-ar" style="margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px"><span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: clamp(56px, 7.4vw, 112px); line-height: 0.88; letter-spacing: -0.01em; text-transform: uppercase">ARTICLES</span><span style="font-size: 16px; font-weight: 800">記事</span></h2></div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); column-gap: 36px">
+        <a href="#articles" style="display: flex; flex-direction: column; gap: 8px; padding: 22px 0; border-bottom: 1px solid rgba(21,20,31,.3)"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #2A35FF">[COLUMN] [暮らし]</span><span style="font-size: 18px; font-weight: 800; line-height: 1.6">安息日はオフラインで。週に1日“通知ゼロ”を3か月つづけてみた</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #57516A">2026.12.10</span></a>
+        <a href="#articles" style="display: flex; flex-direction: column; gap: 8px; padding: 22px 0; border-bottom: 1px solid rgba(21,20,31,.3)"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #2A35FF">[GUIDE] [東京]</span><span style="font-size: 18px; font-weight: 800; line-height: 1.6">ベタニア、ガリラヤ、ベツレヘム。聖書の地名に似た東京の場所マップ</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #57516A">2026.12.06</span></a>
+        <a href="#articles" style="display: flex; flex-direction: column; gap: 8px; padding: 22px 0; border-bottom: 1px solid rgba(21,20,31,.3)"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #2A35FF">[SERIES #003] [聖書フード図鑑]</span><span style="font-size: 18px; font-weight: 800; line-height: 1.6">ルツが畑で拾った大麦で、ベーグルを焼く</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #57516A">2026.12.02</span></a>
+        <a href="#articles" style="display: flex; flex-direction: column; gap: 8px; padding: 22px 0; border-bottom: 1px solid rgba(21,20,31,.3)"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #2A35FF">[REVIEW] [アプリ]</span><span style="font-size: 18px; font-weight: 800; line-height: 1.6">ヨセフの夢日記アプリを1か月。7日目に見た夢が、少し当たった話</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #57516A">2026.11.28</span></a>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-hw" style="padding: 64px 0 40px; display: flex; flex-direction: column; gap: 28px">
+      <h2 id="h-hw" style="margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px"><span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: clamp(56px, 7.4vw, 112px); line-height: 0.88; letter-spacing: -0.01em; text-transform: uppercase">HOT WORDS</span><span style="font-size: 16px; font-weight: 800">激アツワードをチェック！</span></h2>
+      <div style="display: flex; flex-direction: column; gap: 12px; margin: 0 -28px">
+        <div style="overflow: hidden"><div class="hrow" style="display: flex; gap: 10px; width: max-content"><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#バベル</a><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#マナ</a><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#紅海</a><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#方舟</a><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#ゴリアテ</a><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#詩篇</a><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#ヨナ</a><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#12部族</a><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#テックウェア</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#バベル</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#マナ</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#紅海</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#方舟</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#ゴリアテ</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#詩篇</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#ヨナ</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#12部族</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#テックウェア</a></div></div>
+        <div style="overflow: hidden"><div class="hrow2" style="display: flex; gap: 10px; width: max-content"><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#AR</a><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#屋上レイブ</a><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#リソグラフ</a><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#朝活</a><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#渋谷</a><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#2046</a><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#謎解き</a><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#ボドゲ</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#AR</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#屋上レイブ</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#リソグラフ</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#朝活</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#渋谷</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#2046</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#謎解き</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#ボドゲ</a></div></div>
+        <div style="overflow: hidden"><div class="hrow" style="display: flex; gap: 10px; width: max-content"><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#巻物</a><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#ZINE</a><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#ゴミ拾い</a><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#ヤコブ</a><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#出エジプト</a><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#ネオン</a><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#建築</a><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#エデン</a><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#ペンテコステ</a><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#カラス便</a><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#バベル</a><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#マナ</a><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#紅海</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#巻物</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#ZINE</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#ゴミ拾い</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#ヤコブ</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#出エジプト</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#ネオン</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#建築</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#エデン</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#ペンテコステ</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#カラス便</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#バベル</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#マナ</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#紅海</a></div></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-pk" style="padding: 64px 0 40px; display: flex; flex-direction: column; gap: 12px">
+      <h2 id="h-pk" style="margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px"><span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: clamp(56px, 7.4vw, 112px); line-height: 0.88; letter-spacing: -0.01em; text-transform: uppercase">PICK UP</span><span style="font-size: 16px; font-weight: 800">聖書の今が、ここにある</span></h2>
+      <div style="display: flex; flex-direction: column; gap: 22px; padding-top: 40px; border-top: 1.5px solid #15141F">
+        <p style="margin: 0; font-size: clamp(24px, 2.6vw, 34px); font-weight: 900">聖書で遊ぶ</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 24px 18px">
+          <a href="#works" class="lift" style="display: flex; flex-direction: column">
+            <span style="display: flex; gap: 0"><span style="display: inline-flex; align-items: center; gap: 4px; background: #15141F; color: #CCFF3C; border: 1.5px solid #15141F; border-bottom: none; border-radius: 6px 0 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>神田</span><span style="background: #F7F2E6; border: 1.5px solid #15141F; border-bottom: none; border-left: none; border-radius: 0 6px 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700">謎解き</span></span>
+            <span style="background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 0 10px 10px 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; min-height: 96px; box-sizing: border-box">
+              <span style="font-size: 13px; font-weight: 700; line-height: 1.6">60分、ライオンと同じ部屋で謎を解く脱出ゲーム</span>
+              <span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 22px; line-height: 1; text-transform: uppercase">LION'S DEN</span>
+            </span>
+          </a>
+          <a href="#works" class="lift" style="display: flex; flex-direction: column">
+            <span style="display: flex; gap: 0"><span style="display: inline-flex; align-items: center; gap: 4px; background: #15141F; color: #CCFF3C; border: 1.5px solid #15141F; border-bottom: none; border-radius: 6px 0 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>オンライン</span><span style="background: #F7F2E6; border: 1.5px solid #15141F; border-bottom: none; border-left: none; border-radius: 0 6px 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700">ゲーム</span></span>
+            <span style="background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 0 10px 10px 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; min-height: 96px; box-sizing: border-box">
+              <span style="font-size: 13px; font-weight: 700; line-height: 1.6">石は1つ。30秒で巨人を狙うワンタップゲーム</span>
+              <span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 22px; line-height: 1; text-transform: uppercase">SLING</span>
+            </span>
+          </a>
+          <a href="#works" class="lift" style="display: flex; flex-direction: column">
+            <span style="display: flex; gap: 0"><span style="display: inline-flex; align-items: center; gap: 4px; background: #15141F; color: #CCFF3C; border: 1.5px solid #15141F; border-bottom: none; border-radius: 6px 0 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>秋葉原</span><span style="background: #F7F2E6; border: 1.5px solid #15141F; border-bottom: none; border-left: none; border-radius: 0 6px 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700">ボードゲーム</span></span>
+            <span style="background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 0 10px 10px 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; min-height: 96px; box-sizing: border-box">
+              <span style="font-size: 13px; font-weight: 700; line-height: 1.6">言葉がそろわないと積めない、バベル版積み木</span>
+              <span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 22px; line-height: 1; text-transform: uppercase">TOWER OF TONGUES</span>
+            </span>
+          </a>
+          <a href="#works" class="lift" style="display: flex; flex-direction: column">
+            <span style="display: flex; gap: 0"><span style="display: inline-flex; align-items: center; gap: 4px; background: #15141F; color: #CCFF3C; border: 1.5px solid #15141F; border-bottom: none; border-radius: 6px 0 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>多摩川</span><span style="background: #F7F2E6; border: 1.5px solid #15141F; border-bottom: none; border-left: none; border-radius: 0 6px 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700">スポーツ</span></span>
+            <span style="background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 0 10px 10px 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; min-height: 96px; box-sizing: border-box">
+              <span style="font-size: 13px; font-weight: 700; line-height: 1.6">夜明けまで組み合う、天使とのレスリング大会</span>
+              <span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 22px; line-height: 1; text-transform: uppercase">JACOB WRESTLE</span>
+            </span>
+          </a>
+        </div>
+        <div style="display: flex; justify-content: center"><a href="#works" class="burst" aria-label="MOREを見る" style="position: relative; display: inline-flex; align-items: center; justify-content: center; width: 168px; height: 96px; color: #15141F"><svg aria-hidden="true" width="168" height="96" viewBox="0 0 168 96" style="position: absolute; inset: 0"><path d="M10 64 L30 50 L8 30 L40 32 L44 8 L66 26 L84 4 L96 26 L124 8 L122 32 L158 26 L138 48 L162 66 L128 66 L136 90 L104 72 L80 92 L70 70 L36 86 L44 66 Z" fill="#CCFF3C" stroke="#15141F" stroke-width="3" stroke-linejoin="round"/></svg><span style="position: relative; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 26px; letter-spacing: 0.04em">MORE</span></a></div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 22px; padding-top: 40px; border-top: 1.5px solid #15141F">
+        <p style="margin: 0; font-size: clamp(24px, 2.6vw, 34px); font-weight: 900">聖書で着る・食べる</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 24px 18px">
+          <a href="#works" class="lift" style="display: flex; flex-direction: column">
+            <span style="display: flex; gap: 0"><span style="display: inline-flex; align-items: center; gap: 4px; background: #15141F; color: #CCFF3C; border: 1.5px solid #15141F; border-bottom: none; border-radius: 6px 0 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>表参道</span><span style="background: #F7F2E6; border: 1.5px solid #15141F; border-bottom: none; border-left: none; border-radius: 0 6px 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700">ファッション</span></span>
+            <span style="background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 0 10px 10px 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; min-height: 96px; box-sizing: border-box">
+              <span style="font-size: 13px; font-weight: 700; line-height: 1.6">体温で色が変わる、いろどりの上着</span>
+              <span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 22px; line-height: 1; text-transform: uppercase">JOSEPH COAT</span>
+            </span>
+          </a>
+          <a href="#works" class="lift" style="display: flex; flex-direction: column">
+            <span style="display: flex; gap: 0"><span style="display: inline-flex; align-items: center; gap: 4px; background: #15141F; color: #CCFF3C; border: 1.5px solid #15141F; border-bottom: none; border-radius: 6px 0 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>原宿</span><span style="background: #F7F2E6; border: 1.5px solid #15141F; border-bottom: none; border-left: none; border-radius: 0 6px 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700">ヘア</span></span>
+            <span style="background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 0 10px 10px 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; min-height: 96px; box-sizing: border-box">
+              <span style="font-size: 13px; font-weight: 700; line-height: 1.6">切らないほど強くなる、伸ばす専門ヘアサロン</span>
+              <span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 22px; line-height: 1; text-transform: uppercase">SAMSON SALON</span>
+            </span>
+          </a>
+          <a href="#works" class="lift" style="display: flex; flex-direction: column">
+            <span style="display: flex; gap: 0"><span style="display: inline-flex; align-items: center; gap: 4px; background: #15141F; color: #CCFF3C; border: 1.5px solid #15141F; border-bottom: none; border-radius: 6px 0 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>下北沢</span><span style="background: #F7F2E6; border: 1.5px solid #15141F; border-bottom: none; border-left: none; border-radius: 0 6px 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700">フード</span></span>
+            <span style="background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 0 10px 10px 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; min-height: 96px; box-sizing: border-box">
+              <span style="font-size: 13px; font-weight: 700; line-height: 1.6">5000人分つくるまで閉まらないサンドの屋台</span>
+              <span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 22px; line-height: 1; text-transform: uppercase">5000 SANDO</span>
+            </span>
+          </a>
+          <a href="#works" class="lift" style="display: flex; flex-direction: column">
+            <span style="display: flex; gap: 0"><span style="display: inline-flex; align-items: center; gap: 4px; background: #15141F; color: #CCFF3C; border: 1.5px solid #15141F; border-bottom: none; border-radius: 6px 0 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>浅草</span><span style="background: #F7F2E6; border: 1.5px solid #15141F; border-bottom: none; border-left: none; border-radius: 0 6px 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700">ドリンク</span></span>
+            <span style="background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 0 10px 10px 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; min-height: 96px; box-sizing: border-box">
+              <span style="font-size: 13px; font-weight: 700; line-height: 1.6">水を注ぐと、ぶどう色に変わるノンアルソーダ</span>
+              <span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 22px; line-height: 1; text-transform: uppercase">CANA SODA</span>
+            </span>
+          </a>
+        </div>
+        <div style="display: flex; justify-content: center"><a href="#works" class="burst" aria-label="MOREを見る" style="position: relative; display: inline-flex; align-items: center; justify-content: center; width: 168px; height: 96px; color: #15141F"><svg aria-hidden="true" width="168" height="96" viewBox="0 0 168 96" style="position: absolute; inset: 0"><path d="M10 64 L30 50 L8 30 L40 32 L44 8 L66 26 L84 4 L96 26 L124 8 L122 32 L158 26 L138 48 L162 66 L128 66 L136 90 L104 72 L80 92 L70 70 L36 86 L44 66 Z" fill="#CCFF3C" stroke="#15141F" stroke-width="3" stroke-linejoin="round"/></svg><span style="position: relative; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 26px; letter-spacing: 0.04em">MORE</span></a></div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 22px; padding-top: 40px; border-top: 1.5px solid #15141F">
+        <p style="margin: 0; font-size: clamp(24px, 2.6vw, 34px); font-weight: 900">聖書で聴く・観る</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 24px 18px">
+          <a href="#works" class="lift" style="display: flex; flex-direction: column">
+            <span style="display: flex; gap: 0"><span style="display: inline-flex; align-items: center; gap: 4px; background: #15141F; color: #CCFF3C; border: 1.5px solid #15141F; border-bottom: none; border-radius: 6px 0 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>銀座</span><span style="background: #F7F2E6; border: 1.5px solid #15141F; border-bottom: none; border-left: none; border-radius: 0 6px 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700">アート</span></span>
+            <span style="background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 0 10px 10px 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; min-height: 96px; box-sizing: border-box">
+              <span style="font-size: 13px; font-weight: 700; line-height: 1.6">ゴリアテの影が、毎日少しずつ縮んでいく展示</span>
+              <span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 22px; line-height: 1; text-transform: uppercase">GOLIATH SHADOW</span>
+            </span>
+          </a>
+          <a href="#works" class="lift" style="display: flex; flex-direction: column">
+            <span style="display: flex; gap: 0"><span style="display: inline-flex; align-items: center; gap: 4px; background: #15141F; color: #CCFF3C; border: 1.5px solid #15141F; border-bottom: none; border-radius: 6px 0 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>渋谷</span><span style="background: #F7F2E6; border: 1.5px solid #15141F; border-bottom: none; border-left: none; border-radius: 0 6px 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700">音楽</span></span>
+            <span style="background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 0 10px 10px 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; min-height: 96px; box-sizing: border-box">
+              <span style="font-size: 13px; font-weight: 700; line-height: 1.6">300人のドラムとたいまつだけの夜のライブ</span>
+              <span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 22px; line-height: 1; text-transform: uppercase">GIDEON 300</span>
+            </span>
+          </a>
+          <a href="#works" class="lift" style="display: flex; flex-direction: column">
+            <span style="display: flex; gap: 0"><span style="display: inline-flex; align-items: center; gap: 4px; background: #15141F; color: #CCFF3C; border: 1.5px solid #15141F; border-bottom: none; border-radius: 6px 0 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>池袋</span><span style="background: #F7F2E6; border: 1.5px solid #15141F; border-bottom: none; border-left: none; border-radius: 0 6px 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700">映画</span></span>
+            <span style="background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 0 10px 10px 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; min-height: 96px; box-sizing: border-box">
+              <span style="font-size: 13px; font-weight: 700; line-height: 1.6">1日1章しか観られない、7日間の天地創造上映</span>
+              <span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 22px; line-height: 1; text-transform: uppercase">GENESIS 7 DAYS</span>
+            </span>
+          </a>
+          <a href="#works" class="lift" style="display: flex; flex-direction: column">
+            <span style="display: flex; gap: 0"><span style="display: inline-flex; align-items: center; gap: 4px; background: #15141F; color: #CCFF3C; border: 1.5px solid #15141F; border-bottom: none; border-radius: 6px 0 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>谷中</span><span style="background: #F7F2E6; border: 1.5px solid #15141F; border-bottom: none; border-left: none; border-radius: 0 6px 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700">写真</span></span>
+            <span style="background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 0 10px 10px 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; min-height: 96px; box-sizing: border-box">
+              <span style="font-size: 13px; font-weight: 700; line-height: 1.6">灰だけで焼いたモノクロ写真展</span>
+              <span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 22px; line-height: 1; text-transform: uppercase">ASH & JOB</span>
+            </span>
+          </a>
+        </div>
+        <div style="display: flex; justify-content: center"><a href="#works" class="burst" aria-label="MOREを見る" style="position: relative; display: inline-flex; align-items: center; justify-content: center; width: 168px; height: 96px; color: #15141F"><svg aria-hidden="true" width="168" height="96" viewBox="0 0 168 96" style="position: absolute; inset: 0"><path d="M10 64 L30 50 L8 30 L40 32 L44 8 L66 26 L84 4 L96 26 L124 8 L122 32 L158 26 L138 48 L162 66 L128 66 L136 90 L104 72 L80 92 L70 70 L36 86 L44 66 Z" fill="#CCFF3C" stroke="#15141F" stroke-width="3" stroke-linejoin="round"/></svg><span style="position: relative; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 26px; letter-spacing: 0.04em">MORE</span></a></div>
+      </div>
+    </section>
+
+    <section style="padding: 48px 0 96px">
+      <a href="#top" class="lift" style="position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: clamp(28px, 4vw, 56px); background: #2A35FF; color: #F7F2E6; border: 2px solid #15141F; border-radius: 18px; overflow: hidden">
+        <span aria-hidden="true" style="position: absolute; right: -20px; bottom: -60px; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 260px; line-height: 1; color: rgba(204,255,60,.16)">02</span>
+        <span style="position: relative; display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #CCFF3C">NEXT SITE</span>
+          <span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: clamp(48px, 6vw, 88px); line-height: 0.9">BIBLE PUZZLE</span>
+          <span style="font-size: 17px; font-weight: 700; line-height: 1.8">気になった人物の生涯を、動画のピースで深く知る。組み合わせて、自分だけのページに。── バイブルパズルへ</span>
+        </span>
+        <span style="position: relative; display: inline-flex; width: 80px; height: 80px; border-radius: 50%; background: #CCFF3C; color: #15141F; border: 2px solid #15141F; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </section>
+  </main>
+
+  <footer style="background: #15141F; color: #EEE6D3; overflow: hidden">
+    <div style="max-width: 1400px; margin: 0 auto; padding: 64px 28px 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 40px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px">
+        <nav aria-label="フッター" style="display: flex; flex-wrap: wrap; gap: 48px; font-size: 14px">
+          <div style="display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Big Shoulders Display', sans-serif; font-size: 18px; font-weight: 900; color: #CCFF3C">CATEGORY</span><a href="#works" style="color: #EEE6D3">アート／謎解き／ゲーム</a><a href="#works" style="color: #EEE6D3">ボードゲーム／XR／音楽</a><a href="#works" style="color: #EEE6D3">映像／ファッション／フード</a><a href="#works" style="color: #EEE6D3">建築／ZINE／ボランティア</a><a href="#features" style="color: #EEE6D3">パフォーマンス／クラフト／カフェ</a><a href="#features" style="color: #EEE6D3">テクノロジー／スポーツ／写真</a></div>
+          <div style="display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Big Shoulders Display', sans-serif; font-size: 18px; font-weight: 900; color: #CCFF3C">MENU</span><a href="#features" style="color: #EEE6D3">特集</a><a href="#articles" style="color: #EEE6D3">記事</a><a href="https://dosgozi-beep.github.io/bible-puzzle/" style="color: #EEE6D3">バイブルパズル</a></div>
+        </nav>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; max-width: 320px; line-height: 1.8">※掲載している作品・記事・日付・場所はすべて仮のサンプルです。画像はGeminiで生成しました。</span>
+      </div>
+      <div aria-hidden="true" style="font-weight: 900; font-size: clamp(64px, 12.4vw, 178px); line-height: 0.9; letter-spacing: -0.03em; transform: skewX(-8deg); color: #CCFF3C; white-space: nowrap">ケウジマガジン</div>
+      <div style="display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid rgba(238,230,211,.3); padding-top: 18px; font-family: 'JetBrains Mono', monospace; font-size: 12px"><span>KEUJI MAGAZINE ── BIBLE CULTURE FROM THE NEAR FUTURE</span><span>© 2026 KEUJI</span></div>
+    </div>
+  </footer>
+</div>
+
+</template>
+<div id="app"></div>
+<script>
+class DCLogic{constructor(p){this.props=p||{};this.state={}}setState(u){Object.assign(this.state,typeof u==='function'?u(this.state):u);schedule()}}
+
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { i: 0 }; }
+  renderVals() {
+    const S = [{"img": "images/58e9d94e3d64319d1cd3cdfd904f8144.jpg", "alt": "真上から見た近未来の交差点。白線が光る巻物の帯になっている", "pos": "center 50%", "tag": "SPECIAL FEATURE 01 ／ 未来都市", "en": "SCROLL\nCROSSING 2046", "jp": "3000年前の巻物が、2046年の交差点を流れる。ケウジ流・未来都市の歩き方", "label": "特集1 SCROLL CROSSING"}, {"img": "images/5ab9f512555ee34c1bdd2186011b4267.jpg", "alt": "夕暮れの東京で、ビルの屋上の石の台座から空へ光るはしごがのびている", "pos": "center 40%", "tag": "SPECIAL FEATURE 02 ／ 屋上", "en": "A LADDER\nTO THE SKY", "jp": "ヤコブの夢を、新宿の屋上に。光のはしごが雲まで届いた夜", "label": "特集2 A LADDER TO THE SKY"}, {"img": "images/1edae68b36bb777cc2a83356d9167a54.jpg", "alt": "廃線の高架にざくろやいちじくの木が茂り、黄緑の光のリボンが巻きつく空中果樹園", "pos": "center 45%", "tag": "SPECIAL FEATURE 03 ／ 都市計画", "en": "EDEN LINE\nGARDEN 2.0", "jp": "廃線の高架を、エデンの園に。食べていい実と、ひとつだけの青い実", "label": "特集3 EDEN LINE"}];
+    const n = S.length, i = this.state.i;
+    return {
+      trackX: 'translateX(-' + (i * 100) + '%)',
+      prev: () => this.setState({ i: (i - 1 + n) % n }),
+      next: () => this.setState({ i: (i + 1) % n }),
+      slides: S.map((s, k) => ({ ...s, on: k === i ? 'true' : 'false', dotW: k === i ? '28px' : '10px', go: () => this.setState({ i: k }) }))
+    };
+  }
+}
+
+const TPL=document.getElementById('tpl');const ROOT=document.getElementById('app');const comp=new Component({});
+let queued=false;function schedule(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;render()})}
+function get(sc,path){path=path.trim();if(path==='true')return true;if(path==='false')return false;return path.split('.').reduce((o,k)=>o==null?undefined:o[k],sc)}
+const ONE=/^\s*\{\{([^}]+)\}\}\s*$/;
+function interp(str,sc){return str.replace(/\{\{([^}]+)\}\}/g,(_,p)=>{const v=get(sc,p);return v==null?'':String(v)})}
+function walk(src,dst,sc){for(const n of src.childNodes){
+ if(n.nodeType===3){dst.appendChild(document.createTextNode(interp(n.nodeValue,sc)));continue}
+ if(n.nodeType!==1)continue;const tag=n.localName;
+ if(tag==='sc-for'){const m=n.getAttribute('list').match(ONE);const list=get(sc,m[1])||[];const as=n.getAttribute('as');list.forEach((it,i)=>{walk(n,dst,Object.assign(Object.create(sc),{[as]:it,$index:i}))});continue}
+ if(tag==='sc-if'){const m=n.getAttribute('value').match(ONE);if(get(sc,m[1]))walk(n,dst,sc);continue}
+ const el=document.createElementNS(n.namespaceURI,tag);el.__h={};
+ for(const a of n.attributes){if(a.name.startsWith('hint-'))continue;const m=a.value.match(ONE);
+  if(/^on/i.test(a.name)&&m){let ev=a.name.slice(2).toLowerCase();if(ev==='change')ev='input';const fn=get(sc,m[1]);if(typeof fn==='function')el.__h[ev]=fn;continue}
+  if(a.name==='value'&&(tag==='input'||tag==='textarea')){el.__v=interp(a.value,sc);continue}
+  el.setAttribute(a.name,interp(a.value,sc))}
+ walk(tag==='template'?n.content:n,el,sc);dst.appendChild(el)}}
+function bind(el){el.__on=el.__on||{};for(const ev in el.__h){if(!el.__on[ev]){el.__on[ev]=true;el.addEventListener(ev,e=>{const f=el.__h&&el.__h[ev];if(f)f(e)})}}}
+function patch(old,nw){
+ const oc=[...old.childNodes],nc=[...nw.childNodes];
+ for(let i=0;i<nc.length;i++){const a=oc[i],b=nc[i];
+  if(!a){old.appendChild(fresh(b));continue}
+  if(a.nodeType!==b.nodeType||(a.nodeType===1&&a.localName!==b.localName)){old.replaceChild(fresh(b),a);continue}
+  if(a.nodeType===3){if(a.nodeValue!==b.nodeValue)a.nodeValue=b.nodeValue;continue}
+  for(const at of [...a.attributes])if(!b.hasAttribute(at.name))a.removeAttribute(at.name);
+  for(const at of b.attributes)if(a.getAttribute(at.name)!==at.value)a.setAttribute(at.name,at.value);
+  a.__h=b.__h;bind(a);if(b.__v!==undefined&&document.activeElement!==a&&a.value!==b.__v)a.value=b.__v;
+  patch(a,b)}
+ for(let i=oc.length-1;i>=nc.length;i--)old.removeChild(oc[i])}
+function fresh(b){if(b.nodeType===1){const all=[b,...b.querySelectorAll('*')];all.forEach(e=>{bind(e);if(e.__v!==undefined)e.value=e.__v})}return b}
+function render(){const vals=comp.renderVals();const frag=document.createElement('div');walk(TPL.content,frag,vals);
+ if(!ROOT.firstChild){fresh(frag);while(frag.firstChild)ROOT.appendChild(frag.firstChild)}else patch(ROOT,frag)}
+render();
+</script>
+</body>
+</html>
