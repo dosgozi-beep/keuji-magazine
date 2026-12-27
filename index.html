@@ -25,6 +25,57 @@ a{color:#15141F;text-decoration:none}a:hover{color:#2A35FF}
 </style>
 
 <style>html,body{margin:0}html{scroll-behavior:smooth}</style>
+
+<style>
+/* ===== スマホ用（640px以下） ===== */
+.tabbar{display:none}
+@media (max-width: 640px){
+  html{scroll-padding-top:64px}
+  .hd{grid-template-columns:auto 1fr auto!important;padding:8px 16px!important;gap:8px!important}
+  .hd-l{display:none!important}
+  .hd-logo{grid-column:1;justify-self:start}
+  .hd-lang{display:none!important}
+  #top{padding:14px 0 8px!important}
+  #top>div{padding:0 14px!important}
+  .hs{aspect-ratio:4/5!important;min-height:0!important}
+  .hs-grad{background:linear-gradient(180deg,rgba(21,20,31,0) 30%,rgba(21,20,31,.55) 58%,rgba(21,20,31,.92) 100%)!important}
+  .hs>span:last-child{left:18px!important;right:18px!important;top:18px!important;bottom:22px!important}
+  .hs-en{font-size:clamp(40px,12vw,54px)!important;line-height:.92!important}
+  .hs-jp{font-size:15px!important;line-height:1.7!important}
+  .hs-arw{display:none!important}
+  .hs-stk{right:10px!important;bottom:auto!important;top:-14px!important}
+  .hs-stk svg{width:84px!important;height:84px!important}
+  main{padding:0 16px!important}
+  .h-big{font-size:46px!important}
+  main section{padding-top:44px!important;padding-bottom:24px!important;gap:20px!important}
+  /* 横スワイプの列 */
+  .ft-g,.pk-g{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px!important;margin:0 -16px;padding:4px 16px 14px;scroll-padding:0 16px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .ft-g::-webkit-scrollbar,.pk-g::-webkit-scrollbar{display:none}
+  .ft-g>a{flex:0 0 78%;scroll-snap-align:start}
+  .ft-g>a>span:nth-of-type(2){font-size:16px!important;line-height:1.55!important}
+  .pk-g>a{flex:0 0 72%;scroll-snap-align:start}
+  .lift:hover{transform:none}
+  /* 作品は2列 */
+  .wk-g{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:30px 12px!important}
+  .wk-g>a>span{margin:-34px 6px 0!important}
+  .wk-g>a>span>span:first-child>span{font-size:10px!important;padding:3px 6px!important}
+  .wk-g>a>span>span:last-child{padding:8px 9px 10px!important;gap:5px!important}
+  .wk-g>a>span>span:last-child>span:first-child{font-size:11.5px!important;line-height:1.5!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .wk-g>a>span>span:last-child>span:last-child>span:first-child{font-size:17px!important}
+  .wk-g>a>span>span:last-child>span:last-child>span:last-child{display:none}
+  .burst{transform:scale(.72)}
+  .ft-big{font-size:12.4vw!important}
+  footer{padding-bottom:76px}
+  /* 下のタブバー */
+  .tabbar{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;background:#15141F;border-radius:18px;padding:6px;gap:2px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .3s ease}
+  .tabbar.hide{transform:translateY(140%)}
+  .tabbar a{flex:1;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#EEE6D3;font-size:11px;font-weight:700;border-radius:12px;text-decoration:none}
+  .tabbar a b{font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:16px;letter-spacing:.02em;line-height:1}
+  .tabbar a.on{background:#CCFF3C;color:#15141F}
+  .swhint{display:block}
+}
+@media (max-width: 640px) and (prefers-reduced-motion: reduce){.tabbar{transition:none}}
+</style>
 </head>
 <body>
 <template id="tpl">
@@ -37,18 +88,18 @@ a{color:#15141F;text-decoration:none}a:hover{color:#2A35FF}
   </div>
 
   <header style="position: sticky; top: 0; z-index: 20; background: #EEE6D3; border-bottom: 1.5px solid #15141F">
-    <div style="max-width: 1400px; margin: 0 auto; padding: 12px 28px; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px">
-      <a href="#top" style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+    <div class="hd" style="max-width: 1400px; margin: 0 auto; padding: 12px 28px; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px">
+      <a href="#top" class="hd-l" style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
         <span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 20px; letter-spacing: 0.02em">KEUJI MAGAZINE</span>
         <span style="font-size: 11px; font-weight: 700">聖書から、近未来のカルチャーを発信！</span>
       </a>
-      <a href="#top" aria-label="ケウジマガジン トップへ" style="display: flex; align-items: baseline; gap: 6px; transform: skewX(-8deg)">
+      <a href="#top" class="hd-logo" aria-label="ケウジマガジン トップへ" style="display: flex; align-items: baseline; gap: 6px; transform: skewX(-8deg)">
         <span style="font-weight: 900; font-size: 32px; line-height: 1; letter-spacing: -0.02em; text-shadow: 3px 3px 0 #CCFF3C">ケウジ</span>
         <span style="font-weight: 900; font-size: 15px; background: #15141F; color: #CCFF3C; padding: 2px 8px">マガジン</span>
       </a>
       <div style="display: flex; justify-content: flex-end; align-items: center; gap: 10px">
-        <span style="width: 44px; height: 44px; border-radius: 50%; background: #CCFF3C; display: flex; align-items: center; justify-content: center; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 18px">JA</span>
-        <a href="#top" style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 18px; padding: 0 6px">EN</a>
+        <span class="hd-lang" style="width: 44px; height: 44px; border-radius: 50%; background: #CCFF3C; display: flex; align-items: center; justify-content: center; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 18px">JA</span>
+        <a href="#top" class="hd-lang" style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 18px; padding: 0 6px">EN</a>
         <button type="button" aria-label="メニューと検索" style="width: 44px; height: 44px; border: none; background: transparent; color: #15141F; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 7h22M3 14h12M3 21h9"/><circle cx="22" cy="21" r="5"/><path d="M26 25l4 4"/></svg></button>
       </div>
     </div>
@@ -57,25 +108,25 @@ a{color:#15141F;text-decoration:none}a:hover{color:#2A35FF}
   <section id="top" aria-label="今月の特集" style="position: relative; padding: 28px 0 24px">
     <div style="max-width: 1400px; margin: 0 auto; padding: 0 28px; box-sizing: border-box; position: relative">
       <div style="overflow: hidden; border-radius: 16px; border: 2px solid #15141F">
-        <div class="track" style="display: flex; transform: {{trackX}}">
+        <div class="track" onTouchStart="{{ts}}" onTouchEnd="{{te}}" style="display: flex; transform: {{trackX}}">
           <sc-for list="{{slides}}" as="s" hint-placeholder-count="3">
-            <a href="#features" style="flex: 0 0 100%; position: relative; display: block; aspect-ratio: 16 / 8; min-height: 420px; color: #FFFFFF">
+            <a href="#features" class="hs" style="flex: 0 0 100%; position: relative; display: block; aspect-ratio: 16 / 8; min-height: 420px; color: #FFFFFF">
               <img src="{{s.img}}" alt="{{s.alt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: {{s.pos}}">
-              <span style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(21,20,31,.78) 0%, rgba(21,20,31,.35) 55%, rgba(21,20,31,0) 100%)"></span>
+              <span class="hs-grad" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(21,20,31,.78) 0%, rgba(21,20,31,.35) 55%, rgba(21,20,31,0) 100%)"></span>
               <span style="position: absolute; left: clamp(24px, 4vw, 56px); right: 24px; top: clamp(24px, 4vw, 48px); bottom: clamp(24px, 4vw, 44px); display: flex; flex-direction: column; justify-content: space-between; gap: 16px">
                 <span style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #15141F; background: #CCFF3C; padding: 5px 10px; border-radius: 4px">{{s.tag}}</span>
                 <span style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
-                  <span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: clamp(48px, 6.6vw, 104px); line-height: 0.9; text-transform: uppercase; white-space: pre-line">{{s.en}}</span>
-                  <span style="font-size: clamp(16px, 1.6vw, 22px); font-weight: 800; line-height: 1.6">{{s.jp}}</span>
+                  <span class="hs-en" style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: clamp(48px, 6.6vw, 104px); line-height: 0.9; text-transform: uppercase; white-space: pre-line">{{s.en}}</span>
+                  <span class="hs-jp" style="font-size: clamp(16px, 1.6vw, 22px); font-weight: 800; line-height: 1.6">{{s.jp}}</span>
                 </span>
               </span>
             </a>
           </sc-for>
         </div>
       </div>
-      <button type="button" aria-label="前の特集" onClick="{{prev}}" style="position: absolute; left: 8px; top: 50%; transform: translateY(-50%); width: 56px; height: 56px; border-radius: 50%; border: 2px solid #15141F; background: #FFFFFF; color: #15141F; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-      <button type="button" aria-label="次の特集" onClick="{{next}}" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 56px; height: 56px; border-radius: 50%; border: 2px solid #15141F; background: #FFFFFF; color: #15141F; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      <div style="position: absolute; right: 64px; bottom: -48px; z-index: 3"><svg class="spin" width="150" height="150" viewBox="0 0 150 150" role="img" aria-label="BIBLE × NEAR FUTURE × POP"><defs><path id="kc" d="M75 75 m-58 0 a58 58 0 1 1 116 0 a58 58 0 1 1 -116 0"/></defs><circle cx="75" cy="75" r="74" fill="#CCFF3C" stroke="#15141F" stroke-width="2"/><text font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="#15141F" letter-spacing="2.2"><textPath href="#kc">★ BIBLE × NEAR FUTURE × POP ★ KEUJI MAGAZINE </textPath></text><text x="75" y="84" text-anchor="middle" font-family="Big Shoulders Display, sans-serif" font-weight="900" font-size="30" fill="#15141F">2046</text></svg></div>
+      <button type="button" class="hs-arw" aria-label="前の特集" onClick="{{prev}}" style="position: absolute; left: 8px; top: 50%; transform: translateY(-50%); width: 56px; height: 56px; border-radius: 50%; border: 2px solid #15141F; background: #FFFFFF; color: #15141F; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <button type="button" class="hs-arw" aria-label="次の特集" onClick="{{next}}" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 56px; height: 56px; border-radius: 50%; border: 2px solid #15141F; background: #FFFFFF; color: #15141F; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <div class="hs-stk" style="position: absolute; right: 64px; bottom: -48px; z-index: 3"><svg class="spin" width="150" height="150" viewBox="0 0 150 150" role="img" aria-label="BIBLE × NEAR FUTURE × POP"><defs><path id="kc" d="M75 75 m-58 0 a58 58 0 1 1 116 0 a58 58 0 1 1 -116 0"/></defs><circle cx="75" cy="75" r="74" fill="#CCFF3C" stroke="#15141F" stroke-width="2"/><text font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" fill="#15141F" letter-spacing="2.2"><textPath href="#kc">★ BIBLE × NEAR FUTURE × POP ★ KEUJI MAGAZINE </textPath></text><text x="75" y="84" text-anchor="middle" font-family="Big Shoulders Display, sans-serif" font-weight="900" font-size="30" fill="#15141F">2046</text></svg></div>
     </div>
     <div role="group" aria-label="特集を選ぶ" style="display: flex; justify-content: center; gap: 4px; padding-top: 14px">
       <sc-for list="{{slides}}" as="s" hint-placeholder-count="3">
@@ -87,8 +138,8 @@ a{color:#15141F;text-decoration:none}a:hover{color:#2A35FF}
   <main style="max-width: 1400px; margin: 0 auto; padding: 0 28px; box-sizing: border-box">
 
     <section id="features" aria-labelledby="h-ft" style="padding: 72px 0 40px; display: flex; flex-direction: column; gap: 36px">
-      <div style="border-bottom: 1.5px solid #15141F; padding-bottom: 18px"><h2 id="h-ft" style="margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px"><span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: clamp(56px, 7.4vw, 112px); line-height: 0.88; letter-spacing: -0.01em; text-transform: uppercase">FEATURES</span><span style="font-size: 16px; font-weight: 800">特集</span></h2></div>
-      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 44px 28px">
+      <div style="border-bottom: 1.5px solid #15141F; padding-bottom: 18px"><h2 id="h-ft" style="margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px"><span class="h-big" style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: clamp(56px, 7.4vw, 112px); line-height: 0.88; letter-spacing: -0.01em; text-transform: uppercase">FEATURES</span><span style="font-size: 16px; font-weight: 800">特集</span></h2></div>
+      <div class="ft-g" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 44px 28px">
         <a href="#features" class="lift" style="display: flex; flex-direction: column; gap: 12px">
           <img src="images/7a70c24e3322e0deb87bf2b660051ace.jpg" alt="" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; border: 2px solid #15141F; border-radius: 14px">
           <span style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; font-weight: 700"><span style="display: inline-flex; align-items: center; gap: 4px; border: 1.5px solid #15141F; border-radius: 999px; padding: 3px 10px; background: #F7F2E6"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>歌舞伎町</span><span style="border: 1.5px solid #15141F; border-radius: 999px; padding: 3px 10px; background: #CCFF3C">アート</span></span>
@@ -131,10 +182,10 @@ a{color:#15141F;text-decoration:none}a:hover{color:#2A35FF}
 
     <section id="works" aria-labelledby="h-wk" style="padding: 64px 0 40px; display: flex; flex-direction: column; gap: 40px">
       <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 1.5px solid #15141F; padding-bottom: 18px">
-        <h2 id="h-wk" style="margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px"><span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: clamp(56px, 7.4vw, 112px); line-height: 0.88; letter-spacing: -0.01em; text-transform: uppercase">WORKS</span><span style="font-size: 16px; font-weight: 800">ケウジの作品</span></h2>
+        <h2 id="h-wk" style="margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px"><span class="h-big" style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: clamp(56px, 7.4vw, 112px); line-height: 0.88; letter-spacing: -0.01em; text-transform: uppercase">WORKS</span><span style="font-size: 16px; font-weight: 800">ケウジの作品</span></h2>
         <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700">12 PROJECTS ／ 12 CATEGORIES</span>
       </div>
-      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 56px 24px">
+      <div class="wk-g" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 56px 24px">
         <a href="#works" class="lift" style="display: flex; flex-direction: column">
           <img src="images/58bc9e20461f7569fbb163c27971e61c.jpg" alt="BABEL.exeのイメージ" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border: 2px solid #15141F; border-radius: 999px 999px 10px 10px">
           <span style="position: relative; margin: -58px 10px 0; display: flex; flex-direction: column">
@@ -260,7 +311,7 @@ a{color:#15141F;text-decoration:none}a:hover{color:#2A35FF}
     </section>
 
     <section aria-labelledby="h-sp" style="padding: 72px 0 40px; display: flex; flex-direction: column; gap: 32px">
-      <div style="border-bottom: 1.5px solid #15141F; padding-bottom: 18px"><h2 id="h-sp" style="margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px"><span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: clamp(56px, 7.4vw, 112px); line-height: 0.88; letter-spacing: -0.01em; text-transform: uppercase">SPECIAL FEATURE</span><span style="font-size: 16px; font-weight: 800">おすすめ記事</span></h2></div>
+      <div style="border-bottom: 1.5px solid #15141F; padding-bottom: 18px"><h2 id="h-sp" style="margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px"><span class="h-big" style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: clamp(56px, 7.4vw, 112px); line-height: 0.88; letter-spacing: -0.01em; text-transform: uppercase">SPECIAL FEATURE</span><span style="font-size: 16px; font-weight: 800">おすすめ記事</span></h2></div>
       <a href="#articles" class="lift" style="display: flex; flex-wrap: wrap; background: #15141F; color: #CCFF3C; border-radius: 18px; overflow: hidden; border: 2px solid #15141F">
         <img src="images/a3bdc77eeb9aa37568cb6a3e28c0ff2e.jpg" alt="古い巻物、VRゴーグル、方舟の模型が並ぶクリエイターのアトリエ" style="flex: 1 1 520px; min-width: 0; aspect-ratio: 16 / 9; object-fit: cover; display: block">
         <span style="flex: 1 1 360px; min-width: 0; padding: clamp(24px, 3vw, 44px); box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 24px">
@@ -275,7 +326,7 @@ a{color:#15141F;text-decoration:none}a:hover{color:#2A35FF}
     </section>
 
     <section id="articles" aria-labelledby="h-ar" style="padding: 48px 0 40px; display: flex; flex-direction: column; gap: 8px">
-      <div style="border-bottom: 1.5px solid #15141F; padding-bottom: 18px; margin-bottom: 8px"><h2 id="h-ar" style="margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px"><span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: clamp(56px, 7.4vw, 112px); line-height: 0.88; letter-spacing: -0.01em; text-transform: uppercase">ARTICLES</span><span style="font-size: 16px; font-weight: 800">記事</span></h2></div>
+      <div style="border-bottom: 1.5px solid #15141F; padding-bottom: 18px; margin-bottom: 8px"><h2 id="h-ar" style="margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px"><span class="h-big" style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: clamp(56px, 7.4vw, 112px); line-height: 0.88; letter-spacing: -0.01em; text-transform: uppercase">ARTICLES</span><span style="font-size: 16px; font-weight: 800">記事</span></h2></div>
       <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); column-gap: 36px">
         <a href="#articles" style="display: flex; flex-direction: column; gap: 8px; padding: 22px 0; border-bottom: 1px solid rgba(21,20,31,.3)"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #2A35FF">[COLUMN] [暮らし]</span><span style="font-size: 18px; font-weight: 800; line-height: 1.6">安息日はオフラインで。週に1日“通知ゼロ”を3か月つづけてみた</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #57516A">2026.12.10</span></a>
         <a href="#articles" style="display: flex; flex-direction: column; gap: 8px; padding: 22px 0; border-bottom: 1px solid rgba(21,20,31,.3)"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #2A35FF">[GUIDE] [東京]</span><span style="font-size: 18px; font-weight: 800; line-height: 1.6">ベタニア、ガリラヤ、ベツレヘム。聖書の地名に似た東京の場所マップ</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #57516A">2026.12.06</span></a>
@@ -285,7 +336,7 @@ a{color:#15141F;text-decoration:none}a:hover{color:#2A35FF}
     </section>
 
     <section aria-labelledby="h-hw" style="padding: 64px 0 40px; display: flex; flex-direction: column; gap: 28px">
-      <h2 id="h-hw" style="margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px"><span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: clamp(56px, 7.4vw, 112px); line-height: 0.88; letter-spacing: -0.01em; text-transform: uppercase">HOT WORDS</span><span style="font-size: 16px; font-weight: 800">激アツワードをチェック！</span></h2>
+      <h2 id="h-hw" style="margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px"><span class="h-big" style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: clamp(56px, 7.4vw, 112px); line-height: 0.88; letter-spacing: -0.01em; text-transform: uppercase">HOT WORDS</span><span style="font-size: 16px; font-weight: 800">激アツワードをチェック！</span></h2>
       <div style="display: flex; flex-direction: column; gap: 12px; margin: 0 -28px">
         <div style="overflow: hidden"><div class="hrow" style="display: flex; gap: 10px; width: max-content"><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#バベル</a><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#マナ</a><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#紅海</a><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#方舟</a><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#ゴリアテ</a><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#詩篇</a><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#ヨナ</a><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#12部族</a><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#テックウェア</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#バベル</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#マナ</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#紅海</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#方舟</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#ゴリアテ</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#詩篇</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#ヨナ</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#12部族</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#テックウェア</a></div></div>
         <div style="overflow: hidden"><div class="hrow2" style="display: flex; gap: 10px; width: max-content"><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#AR</a><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#屋上レイブ</a><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#リソグラフ</a><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#朝活</a><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#渋谷</a><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#2046</a><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#謎解き</a><a href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#ボドゲ</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#AR</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#屋上レイブ</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#リソグラフ</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#朝活</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#渋谷</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#2046</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#謎解き</a><a tabindex="-1" aria-hidden="true" href="#works" style="flex-shrink: 0; padding: 9px 18px; background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 10px; font-size: 16px; font-weight: 700; white-space: nowrap">#ボドゲ</a></div></div>
@@ -293,11 +344,11 @@ a{color:#15141F;text-decoration:none}a:hover{color:#2A35FF}
       </div>
     </section>
 
-    <section aria-labelledby="h-pk" style="padding: 64px 0 40px; display: flex; flex-direction: column; gap: 12px">
-      <h2 id="h-pk" style="margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px"><span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: clamp(56px, 7.4vw, 112px); line-height: 0.88; letter-spacing: -0.01em; text-transform: uppercase">PICK UP</span><span style="font-size: 16px; font-weight: 800">聖書の今が、ここにある</span></h2>
+    <section id="pickup" aria-labelledby="h-pk" style="padding: 64px 0 40px; display: flex; flex-direction: column; gap: 12px">
+      <h2 id="h-pk" style="margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px"><span class="h-big" style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: clamp(56px, 7.4vw, 112px); line-height: 0.88; letter-spacing: -0.01em; text-transform: uppercase">PICK UP</span><span style="font-size: 16px; font-weight: 800">聖書の今が、ここにある</span></h2>
       <div style="display: flex; flex-direction: column; gap: 22px; padding-top: 40px; border-top: 1.5px solid #15141F">
         <p style="margin: 0; font-size: clamp(24px, 2.6vw, 34px); font-weight: 900">聖書で遊ぶ</p>
-        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 24px 18px">
+        <div class="pk-g" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 24px 18px">
           <a href="#works" class="lift" style="display: flex; flex-direction: column">
             <span style="display: flex; gap: 0"><span style="display: inline-flex; align-items: center; gap: 4px; background: #15141F; color: #CCFF3C; border: 1.5px solid #15141F; border-bottom: none; border-radius: 6px 0 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>神田</span><span style="background: #F7F2E6; border: 1.5px solid #15141F; border-bottom: none; border-left: none; border-radius: 0 6px 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700">謎解き</span></span>
             <span style="background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 0 10px 10px 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; min-height: 96px; box-sizing: border-box">
@@ -331,7 +382,7 @@ a{color:#15141F;text-decoration:none}a:hover{color:#2A35FF}
       </div>
       <div style="display: flex; flex-direction: column; gap: 22px; padding-top: 40px; border-top: 1.5px solid #15141F">
         <p style="margin: 0; font-size: clamp(24px, 2.6vw, 34px); font-weight: 900">聖書で着る・食べる</p>
-        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 24px 18px">
+        <div class="pk-g" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 24px 18px">
           <a href="#works" class="lift" style="display: flex; flex-direction: column">
             <span style="display: flex; gap: 0"><span style="display: inline-flex; align-items: center; gap: 4px; background: #15141F; color: #CCFF3C; border: 1.5px solid #15141F; border-bottom: none; border-radius: 6px 0 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>表参道</span><span style="background: #F7F2E6; border: 1.5px solid #15141F; border-bottom: none; border-left: none; border-radius: 0 6px 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700">ファッション</span></span>
             <span style="background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 0 10px 10px 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; min-height: 96px; box-sizing: border-box">
@@ -365,7 +416,7 @@ a{color:#15141F;text-decoration:none}a:hover{color:#2A35FF}
       </div>
       <div style="display: flex; flex-direction: column; gap: 22px; padding-top: 40px; border-top: 1.5px solid #15141F">
         <p style="margin: 0; font-size: clamp(24px, 2.6vw, 34px); font-weight: 900">聖書で聴く・観る</p>
-        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 24px 18px">
+        <div class="pk-g" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 24px 18px">
           <a href="#works" class="lift" style="display: flex; flex-direction: column">
             <span style="display: flex; gap: 0"><span style="display: inline-flex; align-items: center; gap: 4px; background: #15141F; color: #CCFF3C; border: 1.5px solid #15141F; border-bottom: none; border-radius: 6px 0 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>銀座</span><span style="background: #F7F2E6; border: 1.5px solid #15141F; border-bottom: none; border-left: none; border-radius: 0 6px 0 0; padding: 4px 8px; font-size: 11px; font-weight: 700">アート</span></span>
             <span style="background: #CCFF3C; border: 1.5px solid #15141F; border-radius: 0 10px 10px 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; min-height: 96px; box-sizing: border-box">
@@ -421,7 +472,7 @@ a{color:#15141F;text-decoration:none}a:hover{color:#2A35FF}
         </nav>
         <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; max-width: 320px; line-height: 1.8">※掲載している作品・記事・日付・場所はすべて仮のサンプルです。画像はGeminiで生成しました。</span>
       </div>
-      <div aria-hidden="true" style="font-weight: 900; font-size: clamp(64px, 12.4vw, 178px); line-height: 0.9; letter-spacing: -0.03em; transform: skewX(-8deg); color: #CCFF3C; white-space: nowrap">ケウジマガジン</div>
+      <div class="ft-big" aria-hidden="true" style="font-weight: 900; font-size: clamp(64px, 12.4vw, 178px); line-height: 0.9; letter-spacing: -0.03em; transform: skewX(-8deg); color: #CCFF3C; white-space: nowrap">ケウジマガジン</div>
       <div style="display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid rgba(238,230,211,.3); padding-top: 18px; font-family: 'JetBrains Mono', monospace; font-size: 12px"><span>KEUJI MAGAZINE ── BIBLE CULTURE FROM THE NEAR FUTURE</span><span>© 2026 KEUJI</span></div>
     </div>
   </footer>
@@ -439,6 +490,8 @@ class Component extends DCLogic {
     const n = S.length, i = this.state.i;
     return {
       trackX: 'translateX(-' + (i * 100) + '%)',
+      ts: (e) => { this._x = e.touches && e.touches[0] ? e.touches[0].clientX : null; },
+      te: (e) => { if (this._x == null) return; const t = e.changedTouches && e.changedTouches[0]; if (!t) return; const dx = t.clientX - this._x; this._x = null; if (Math.abs(dx) > 40) { if (e.cancelable) e.preventDefault(); this.setState({ i: dx < 0 ? (i + 1) % n : (i - 1 + n) % n }); } },
       prev: () => this.setState({ i: (i - 1 + n) % n }),
       next: () => this.setState({ i: (i + 1) % n }),
       slides: S.map((s, k) => ({ ...s, on: k === i ? 'true' : 'false', dotW: k === i ? '28px' : '10px', go: () => this.setState({ i: k }) }))
@@ -478,6 +531,19 @@ function fresh(b){if(b.nodeType===1){const all=[b,...b.querySelectorAll('*')];al
 function render(){const vals=comp.renderVals();const frag=document.createElement('div');walk(TPL.content,frag,vals);
  if(!ROOT.firstChild){fresh(frag);while(frag.firstChild)ROOT.appendChild(frag.firstChild)}else patch(ROOT,frag)}
 render();
+</script>
+<nav class="tabbar" aria-label="セクション">
+  <a href="#features" data-sec="features"><b>FEATURE</b>特集</a>
+  <a href="#works" data-sec="works"><b>WORKS</b>作品</a>
+  <a href="#articles" data-sec="articles"><b>ARTICLE</b>記事</a>
+  <a href="#pickup" data-sec="pickup"><b>PICK UP</b>ピックアップ</a>
+</nav>
+<script>
+(function(){var bar=document.querySelector('.tabbar');if(!bar)return;var last=scrollY,ids=['features','works','articles','pickup'];
+addEventListener('scroll',function(){var y=scrollY;if(y>last+8&&y>400)bar.classList.add('hide');else if(y<last-8)bar.classList.remove('hide');last=y;
+ var cur=null;ids.forEach(function(id){var el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<innerHeight*.45)cur=id});
+ bar.querySelectorAll('a').forEach(function(a){a.classList.toggle('on',a.dataset.sec===cur)})},{passive:true});
+bar.addEventListener('click',function(){bar.classList.remove('hide')});})();
 </script>
 <script id="oa-flags">try{localStorage.setItem('oa:keuji','1')}catch(e){}</script>
 </body>
